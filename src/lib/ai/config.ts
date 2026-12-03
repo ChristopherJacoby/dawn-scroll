@@ -19,7 +19,7 @@ export function aiConfig() {
     return {
         /** "anthropic" (needs ANTHROPIC_API_KEY) or "mock" (canned replies, for development). */
         provider: process.env.AI_PROVIDER === "mock" ? "mock" : "anthropic",
-        model: process.env.AI_MODEL || "claude-opus-5-5",
+        model: process.env.AI_MODEL || "claude-sonnet-5-5",
         effort: effort && EFFORTS.includes(effort) ? effort : "medium",
         /** Covers thinking and the answer; a hard ceiling on cost per reply. */
         maxTokens: positiveInt(process.env.AI_MAX_TOKENS, 8000),
@@ -45,8 +45,7 @@ export function isAiConfigured(): boolean {
  * "default"`); other models are called without it.
  */
 export const FALLBACK_MODELS = new Set([
+    "claude-sonnet-5-5",
     "claude-opus-5-5",
     "claude-opus-5",
-    "claude-fable-5-1",
-    "claude-sonnet-5-5",
 ]);
